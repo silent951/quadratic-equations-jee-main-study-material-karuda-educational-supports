@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JEE Quadratic Equations - Dopamine Mode 🔥</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0a0a1a;
+    color: #fff;
+    line-height: 1.7;
+    padding: 16px;
+    overflow-x: hidden;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* ===== ANIMATED BACKGROUND PARTICLES ===== */
+  .bg-particles {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    width: 4px; height: 4px;
+    background: rgba(247, 151, 30, 0.3);
+    border-radius: 50%;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+  }
+
+  /* ===== TOP BAR: STREAK + XP + LEVEL ===== */
+  .top-bar {
+    position: sticky;
+    top: 10px;
+    z-index: 100;
+    background: rgba(10, 10, 26, 0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(247, 151, 30, 0.2);
+    border-radius: 16px;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .top-bar .level-badge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .top-bar .level-badge .lv {
+    background: linear-gradient(135deg, #f7971e, #ffd200);
+    color: #000;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 4px 12px;
+    border-radius: 8px;
+  }
+
+  .top-bar .level-badge .lv-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #aaa;
+  }
+  .top-bar .level-badge .lv-label strong { color: #f7971e; }
+
+  .top-bar .streak {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .top-bar .streak .fire { font-size: 20px; }
+  .top-bar .streak .num { color: #ff6b35; font-size: 20px; font-weight: 800; }
+  .top-bar .streak .days { color: #888; font-size: 12px; }
+
+  .top-bar .xp-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 140px;
+    max-width: 260px;
+  }
+  .top-bar .xp-bar-wrap .xp-label {
+    font-size: 11px;
+    color: #888;
+    white-space: nowrap;
+  }
+  .top-bar .xp-bar {
+    flex: 1;
+    height: 8px;
+    background: #222;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+  }
+  .top-bar .xp-bar .fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #f7971e, #ff6b35, #f7971e);
+    background-size: 200% 100%;
+    border-radius: 10px;
+    transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: shimmer 2s linear infinite;
+  }
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* ===== COVER ===== */
+  .cover {
+    position: relative;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    border-radius: 24px;
+    padding: 45px 35px;
+    text-align: center;
+    margin-bottom: 24px;
+    border: 1px solid rgba(247, 151, 30, 0.15);
+    overflow: hidden;
+    z-index: 1;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: conic-gradient(from 0deg, transparent, rgba(247,151,30,0.05), transparent, rgba(255,210,0,0.05), transparent);
+    animation: rotateBg 10s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes rotateBg { 100% { transform: rotate(360deg); } }
+
+  .cover .content { position: relative; z-index: 2; }
+
+  .cover .badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #f7971e, #ff6b35);
+    color: #fff;
+    padding: 6px 20px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  .cover h1 {
+    font-size: 42px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #f7971e, #ffd200, #ff6b35);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 6px;
+    letter-spacing: -1px;
+  }
+  .cover .subtitle {
+    font-size: 17px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 16px;
+  }
+  .cover .meta-row {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+  .cover .meta-row span { display: flex; align-items: center; gap: 5px; }
+
+  .cover .start-btn {
+    display: inline-block;
+    margin-top: 20px;
+    background: linear-gradient(135deg, #f7971e, #ff6b35);
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 14px 40px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    box-shadow: 0 8px 30px rgba(247,151,30,0.3);
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  @keyframes glow {
+    0% { box-shadow: 0 8px 30px rgba(247,151,30,0.3); }
+    100% { box-shadow: 0 8px 50px rgba(247,151,30,0.6); }
+  }
+  .cover .start-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+  }
+
+  /* ===== SECTION CARDS WITH UNLOCK MECHANIC ===== */
+  .section-card {
+    background: linear-gradient(145deg, #12122a, #1a1a3a);
+    border: 1px solid rgba(247, 151, 30, 0.1);
+    border-radius: 20px;
+    padding: 28px 30px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+    transition: all 0.4s ease;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.6s forwards;
+  }
+  .section-card:hover {
+    border-color: rgba(247, 151, 30, 0.3);
+    box-shadow: 0 8px 40px rgba(247, 151, 30, 0.08);
+    transform: translateY(-2px);
+  }
+  @keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .section-card:nth-child(1) { animation-delay: 0.1s; }
+  .section-card:nth-child(2) { animation-delay: 0.2s; }
+
+  .section-card .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    gap: 12px;
+  }
+
+  .section-card .section-header .left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+  }
+
+  .section-card .section-header .icon-circle {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(247,151,30,0.2), rgba(255,210,0,0.1));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    border: 1px solid rgba(247,151,30,0.2);
+  }
+
+  .section-card .section-header h2 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .section-card .section-header h2 .star { color: #f7971e; }
+
+  .section-card .section-header .xp-reward {
+    font-size: 11px;
+    background: rgba(247,151,30,0.15);
+    color: #f7971e;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .section-card .section-header .checkbox-wrap {
+    position: relative;
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+  }
+  .section-card .section-header .checkbox-wrap input {
+    display: none;
+  }
+  .section-card .section-header .checkbox-wrap label {
+    width: 26px;
+    height: 26px;
+    border: 2px solid #555;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    font-size: 14px;
+    color: transparent;
+  }
+  .section-card .section-header .checkbox-wrap input:checked + label {
+    background: linear-gradient(135deg, #f7971e, #ff6b35);
+    border-color: #f7971e;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(247,151,30,0.4);
+    animation: popCheck 0.3s ease;
+  }
+  @keyframes popCheck {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+  }
+
+  .section-card .section-body {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .section-card .section-body p, .section-card .section-body li {
+    color: rgba(255,255,255,0.85);
+    font-size: 15px;
+  }
+  .section-card .section-body ul { list-style: none; padding: 0; }
+  .section-card .section-body ul li {
+    padding: 5px 0;
+    padding-left: 24px;
+    position: relative;
+  }
+  .section-card .section-body ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 6px;
+    color: #f7971e;
+    font-weight: 700;
+  }
+
+  /* FORMULA GLOW BOX */
+  .formula-glow {
+    background: linear-gradient(135deg, rgba(26, 35, 126, 0.3), rgba(48, 43, 99, 0.5));
+    border: 1px solid rgba(247, 151, 30, 0.2);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 14px 0;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffd200;
+    position: relative;
+    overflow: hidden;
+  }
+  .formula-glow::after {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle at center, rgba(247,151,30,0.05), transparent 60%);
+    animation: breathe 3s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 1; }
+  }
+
+  .highlight-glow {
+    background: linear-gradient(135deg, rgba(247,151,30,0.08), rgba(255,107,53,0.05));
+    border-left: 4px solid #f7971e;
+    padding: 12px 18px;
+    border-radius: 0 10px 10px 0;
+    margin: 12px 0;
+    font-size: 14.5px;
+    color: rgba(255,255,255,0.9);
+  }
+
+  .tip-glow {
+    background: linear-gradient(135deg, rgba(46,125,50,0.1), rgba(27,94,32,0.05));
+    border-left: 4px solid #4caf50;
+    padding: 12px 18px;
+    border-radius: 0 10px 10px 0;
+    margin: 12px 0;
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+  }
+
+  .warning-glow {
+    background: linear-gradient(135deg, rgba(198,40,40,0.1), rgba(183,28,28,0.05));
+    border-left: 4px solid #ef5350;
+    padding: 12px 18px;
+    border-radius: 0 10px 10px 0;
+    margin: 12px 0;
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+  }
+
+  /* ===== PYQ CARDS (GAMIFIED) ===== */
+  .pyq-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin: 16px 0;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .pyq-card:hover {
+    background: rgba(255,255,255,0.05);
+    border-color: rgba(247,151,30,0.2);
+  }
+
+  .pyq-card .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .pyq-card .q-meta .exam-tag {
+    font-size: 11px;
+    background: rgba(247,151,30,0.12);
+    color: #f7971e;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+  .pyq-card .q-meta .q-points {
+    font-size: 11px;
+    color: #888;
+    font-weight: 600;
+  }
+
+  .pyq-card .question {
+    font-size: 15.5px;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  .pyq-card .options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .pyq-card .options .opt {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+  }
+  .pyq-card .options .opt:hover {
+    background: rgba(247,151,30,0.1);
+    border-color: rgba(247,151,30,0.3);
+  }
+  .pyq-card .options .opt.correct {
+    background: rgba(76,175,80,0.2);
+    border-color: #4caf50;
+    color: #81c784;
+    animation: popCorrect 0.4s ease;
+  }
+  .pyq-card .options .opt.wrong {
+    background: rgba(244,67,54,0.2);
+    border-color: #f44336;
+    color: #ef9a9a;
+    animation: shake 0.4s ease;
+  }
+  @keyframes popCorrect {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  .pyq-card .solution-box {
+    margin-top: 12px;
+    padding: 16px;
+    background: rgba(48,43,99,0.2);
+    border-radius: 12px;
+    border-left: 4px solid #f7971e;
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+    display: none;
+  }
+  .pyq-card .solution-box.show {
+    display: block;
+    animation: slideDown 0.3s ease;
+  }
+  @keyframes slideDown {
+    0% { opacity: 0; transform: translateY(-10px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .pyq-card .action-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .pyq-card .action-row button {
+    padding: 7px 18px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .pyq-card .action-row .show-sol {
+    background: rgba(247,151,30,0.15);
+    color: #f7971e;
+    border: 1px solid rgba(247,151,30,0.2);
+  }
+  .pyq-card .action-row .show-sol:hover {
+    background: rgba(247,151,30,0.25);
+  }
+
+  /* ===== CONFETTI ===== */
+  .confetti-container {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+  }
+  .confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -20px;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ===== DOPAMINE FLASH ===== */
+  .dopamine-flash {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at center, rgba(247,151,30,0.15), transparent 70%);
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0;
+    transition: opacity 0.1s;
+  }
+  .dopamine-flash.active {
+    opacity: 1;
+    animation: flashFade 0.6s ease forwards;
+  }
+  @keyframes flashFade {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  /* ===== FLOATING NOTIFICATION ===== */
+  .float-notif {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: linear-gradient(135deg, #1a1a3a, #0f0c29);
+    border: 2px solid rgba(247,151,30,0.4);
+    padding: 30px 40px;
+    border-radius: 20px;
+    text-align: center;
+    z-index: 10000;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.8);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+    opacity: 0;
+  }
+  .float-notif.show {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  .float-notif .big-emoji { font-size: 50px; }
+  .float-notif .msg { font-size: 20px; font-weight: 700; margin: 10px 0; }
+  .float-notif .sub-msg { font-size: 14px; color: #aaa; }
+
+  /* ===== ACHIEVEMENT BANNER ===== */
+  .achieve-banner {
+    position: fixed;
+    top: 20px;
+    right: -400px;
+    background: linear-gradient(135deg, #f7971e, #ff6b35);
+    color: #fff;
+    padding: 16px 24px;
+    border-radius: 14px;
+    z-index: 10001;
+    font-weight: 700;
+    font-size: 15px;
+    box-shadow: 0 10px 40px rgba(247,151,30,0.4);
+    transition: right 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 340px;
+  }
+  .achieve-banner.show { right: 20px; }
+  .achieve-banner .ach-icon { font-size: 28px; }
+
+  /* ===== FINAL CARD ===== */
+  .final-card {
+    background: linear-gradient(135deg, #0f0c29, #302b63);
+    border: 1px solid rgba(247,151,30,0.2);
+    border-radius: 20px;
+    padding: 35px;
+    text-align: center;
+    margin-top: 20px;
+  }
+  .final-card h2 { font-size: 24px; color: #ffd200; margin-bottom: 10px; }
+  .final-card p { color: rgba(255,255,255,0.7); font-size: 15px; }
+
+  .badge-grid {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 20px 0;
+  }
+  .badge-grid .badge-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 14px 18px;
+    border-radius: 14px;
+    text-align: center;
+    min-width: 90px;
+  }
+  .badge-grid .badge-item .b-icon { font-size: 30px; }
+  .badge-grid .badge-item .b-name { font-size: 11px; color: #aaa; margin-top: 4px; }
+  .badge-grid .badge-item.locked { opacity: 0.3; filter: grayscale(1); }
+  .badge-grid .badge-item.unlocked {
+    opacity: 1;
+    border-color: rgba(247,151,30,0.3);
+    background: rgba(247,151,30,0.08);
+    animation: unlockPop 0.5s ease;
+  }
+  @keyframes unlockPop {
+    0% { transform: scale(0.8); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    body { padding: 10px; }
+    .section-card { padding: 20px; }
+    .cover { padding: 30px 20px; }
+    .cover h1 { font-size: 30px; }
+    .pyq-card .options { grid-template-columns: 1fr; }
+    .top-bar { padding: 10px 14px; }
+    .top-bar .xp-bar-wrap { min-width: 100px; max-width: 140px; }
+    .section-card .section-header .icon-circle { width: 36px; height: 36px; min-width: 36px; font-size: 18px; }
+    .section-card .section-header h2 { font-size: 16px; }
+  }
+
+  /* Progress dots */
+  .progress-dots {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .progress-dots .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #333;
+    transition: all 0.3s;
+  }
+  .progress-dots .dot.done {
+    background: #f7971e;
+    box-shadow: 0 0 12px rgba(247,151,30,0.5);
+  }
+  .progress-dots .dot.current {
+    background: #ffd200;
+    animation: dotPulse 1s ease-in-out infinite;
+  }
+  @keyframes dotPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.4); }
+  }
+
+  /* section number badge */
+  .section-num {
+    font-size: 11px;
+    color: #666;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 30px;
+    color: #555;
+    font-size: 12px;
+  }
+
+  /* Secret easter egg msg */
+  .secret-msg {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.1);
+    cursor: default;
+    z-index: 1;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== PARTICLES BACKGROUND ===== -->
+<div class="bg-particles" id="bgParticles"></div>
+
+<!-- ===== DOPAMINE FLASH OVERLAY ===== -->
+<div class="dopamine-flash" id="dopamineFlash"></div>
+
+<!-- ===== CONFETTI CONTAINER ===== -->
+<div class="confetti-container" id="confettiContainer"></div>
+
+<!-- ===== FLOATING NOTIFICATION ===== -->
+<div class="float-notif" id="floatNotif">
+  <div class="big-emoji" id="notifEmoji">🔥</div>
+  <div class="msg" id="notifMsg">Awesome!</div>
+  <div class="sub-msg" id="notifSubMsg">+25 XP</div>
+</div>
+
+<!-- ===== ACHIEVEMENT BANNER ===== -->
+<div class="achieve-banner" id="achieveBanner">
+  <div class="ach-icon" id="achIcon">🏆</div>
+  <div>
+    <div id="achTitle">Achievement Unlocked!</div>
+    <div id="achDesc" style="font-weight:400;font-size:13px;opacity:0.9;">Completed all sections</div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ===== TOP BAR ===== -->
+<div class="top-bar" id="topBar">
+  <div class="level-badge">
+    <div class="lv" id="levelDisplay">Lv.1</div>
+    <div class="lv-label">Scholar · <strong id="sectionCount">0</strong>/20 done</div>
+  </div>
+  <div class="xp-bar-wrap">
+    <span class="xp-label" id="xpLabel">0 XP</span>
+    <div class="xp-bar">
+      <div class="fill" id="xpFill" style="width:0%"></div>
+    </div>
+  </div>
+  <div class="streak">
+    <span class="fire">🔥</span>
+    <span class="num" id="streakCount">7</span>
+    <span class="days">day streak</span>
+  </div>
+</div>
+
+<!-- ===== COVER ===== -->
+<div class="cover">
+  <div class="content">
+    <div class="badge">🎯 JEE MAIN 2026</div>
+    <h1>Quadratic Equations</h1>
+    <p class="subtitle">Dopamine‑Mode Study · Complete &amp; Earn Rewards 🏆</p>
+    <div class="meta-row">
+      <span>📐 Chapter Weightage: <strong>High (2–3 Qs)</strong></span>
+      <span>⭐ 11 PYQs included</span>
+      <span>🧠 <span id="totalXpDisplay">0</span> XP available</span>
+    </div>
+    <button class="start-btn" onclick="scrollToContent()">🚀 Start Studying Now</button>
+  </div>
+</div>
+
+<!-- ===== PROGRESS DOTS ===== -->
+<div class="progress-dots" id="progressDots"></div>
+
+<!-- ============================================================ -->
+<!-- SECTION 1: BASIC DEFINITIONS -->
+<!-- ============================================================ -->
+<div class="section-card" id="sec-1">
+  <div class="section-header">
+    <div class="left">
+      <div class="icon-circle">📖</div>
+      <div>
+        <div class="section-num">SECTION 1</div>
+        <h2>Basic Definitions <span class="star">★</span></h2>
+      </div>
+    </div>
+    <span class="xp-reward">+10 XP</span>
+    <div class="checkbox-wrap">
+      <input type="checkbox" id="chk1" onchange="checkSection(1, this.checked)">
+      <label for="chk1">✓</label>
+    </div>
+  </div>
+  <div class="section-body">
+    <p>A <strong>quadratic equation</strong> has the form:</p>
+    <div class="formula-glow">ax² + bx + c = 0 &nbsp;&nbsp; (a ≠ 0)</div>
+    <p>A <strong>root</strong> is any value of <em>x</em> that satisfies the equation.</p>
+    <div class="highlight-glow">💡 <strong>"Quadratic"</strong> comes from Latin <em>quadratus</em> = square. Highest power is <strong>2</strong>.</div>
+  </div>
+</div>
+
+<!-- SECTION 2: RELATIONS -->
+<div class="section-card" id="sec-2">
+  <div class="section-header">
+    <div class="left">
+      <div class="icon-circle">🔗</div>
+      <div>
+        <div class="section-num">SECTION 2</div>
+        <h2>Relations Between Roots &amp; Coefficients <span class="star">★★★★★</span></h2>
+      </div>
+    </div>
+    <span class="xp-reward">+15 XP</span>
+    <div class="checkbox-wrap">
+      <input type="checkbox" id="chk2" onchange="checkSection(2, this.checked)">
+      <label for="chk2">✓</label>
+    </div>
+  </div>
+  <div class="section-body">
+    <p>If <strong>α</strong> and <strong>β</strong> are the roots of <strong>ax² + bx + c = 0</strong>:</p>
+    <div class="formula-glow">α + β = −b/a &nbsp;&nbsp;|&nbsp;&nbsp; αβ = c/a</div>
+    <div class="highlight-glow">🔥 This is called <strong>Vieta's Formulas</strong> — appears in almost every JEE paper!</div>
+    <p><strong>Example:</strong> x² − 7x + 10 = 0 → Sum = 7, Product = 10 → Roots = 2, 5 ✅</p>
+  </div>
+</div>
+
+<!-- SECTION 3: DISCRIMINANT -->
+<div class="section-card" id="sec-3">
+  <div class="section-header">
+    <div class="left">
+      <div class="icon-circle">🔢</div>
+      <div>
+        <div class="section-num">SECTION 3</div>
+        <h2>Discriminant (Δ) <span class="star">★★★★★</span></h2>
+      </div>
+    </div>
+    <span class="xp-reward">+15 XP</span>
+    <div class="checkbox-wrap">
+      <input type="checkbox" id="chk3" onchange="checkSection(3, this.checked)">
+      <label for="chk3">✓</label>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="formula-glow">Δ = b² − 4ac</div>
+    <ul>
+      <li><strong>Δ > 0</strong> → Two <strong>different real</strong> roots</li>
+      <li><strong>Δ = 0</strong> → <strong>Equal real</strong> roots</li>
+      <li><strong>Δ < 0</strong> → <strong>Complex</strong> (imaginary) roots</li>
+    </ul>
+    <div class="highlight-glow">🧠 <strong>Think of Δ as the "Decision Maker"</strong> — it tells you the type of roots!</div>
+    <p>Bonus: If Δ is a perfect square → roots are <strong>rational</strong>. If not → <strong>irrational</strong>.</p>
+  </div>
+</div>
+
+<!-- SECTION 4: FORMING EQUATION -->
+<div class="section-card" id="sec-4">
+  <div class="section-header">
+    <div class="left">
+      <div class="icon-circle">🔄</div>
+      <div>
+        <div class="section-num">SECTION 4</div>
+        <h2>Forming Equation from Roots</h2>
+      </div>
+    </div>
+    <span class="xp-reward">+10 XP</span>
+    <div class="checkbox-wrap">
+      <input type="checkbox" id="chk4" onchange="checkSection(4, this.checked)">
+      <label for="chk4">✓</label>
+    </div>
+  </div>
+  <div class="section-body">
+    <p>If roots are <strong>α</strong> and <strong>β</strong>:</p>
+    <div class="formula-glow">x² − (α + β)x + αβ = 0</div>
+    <p><strong>Example:</strong> Roots 3 and −2 → Sum = 1, Product = −6 → <strong>x² − x − 6 = 0</strong></p>
+    <div class="tip-glow">💡 <strong>Conjugate Rule:</strong> If one root is 2+√3 (with rational coefficients), the other MUST be 2−√3.</div>
+  </div>
+</div>
+
+<!-- SECTION 5-7: PROPERTIES -->
+<div class="section-card" id="sec-5">
+  <div class="section-header">
+    <div class="left">
+      <div class="icon-circle">✅</div>
+      <div>
+        <div class="section-num">SECTIONS 5–7</div>
+        <h2>Properties &amp; Sign of Roots</h2>
+      </div>
+    </div>
+    <span class="xp-reward">+15 XP</span>
+    <div class="checkbox-wrap">
+      <input type="checkbox" id="chk5" onchange="checkSection(5, this.checked)">
+      <label for="chk5">✓</label>
+    </div>
+  </div>
+  <div class="section-body">
+    <ul>
+      <li><strong>Same sign</strong> → Product (c/a) > 0</li>
+      <li><strong>Opposite signs</strong> → Product (c/a) < 0</li>
+      <li><strong>Both positive</strong> → Sum > 0 AND Product > 0</li>
+      <li><strong>Both negative</strong> → Sum < 0 AND Product > 0</li>
+      <li><strong>Equal roots</strong> → Δ = 0</li>
+    </ul>
+    <div class="formula-glow">Difference of roots: |α − β| = √D / |a|</div>
+  </div>
+</div>
+
+<!-- PYQ SET 1 -->
+<div class="section-card" id="pyq-set-1" style="border-left: 4px solid #f7971e;">
+  <div class="section-header">
+    <div class="left">
+      <div class="icon-circle">📝</div>
+      <div>
+        <div class="section-num">PRACTICE SET 1</div>
+        <h2>PYQs: Basic Relations &amp; Nature of Roots</h2>
+      </div>
+    </div>
+    <span class="xp-reward">+30 XP</span>
+    <div class="checkbox-wrap">
+      <input type="checkbox" id="chk-p1" onchange="checkSection('p1', this.checked)">
+      <label for="chk-p1">✓</label>
+    </div>
+  </div>
+  <div class="section-body">
+    <!-- Q1 -->
+    <div class="pyq-card">
+      <div class="q-meta">
+        <span class="exam-tag">📌 JEE Main 2024</span>
+        <span class="q-points">🪙 5 points</span>
+      </div>
+      <div class="question">Q1. α, β are roots of x² − 7x − 1 = 0. Find (α²¹+β²¹)/(α¹⁹+β¹⁹) + (α¹⁷+β¹⁷)/(α¹⁹+β¹⁹).</div>
+      <div class="options">
+        <div class="opt" onclick="pickAnswer(this, false, 'p1q1')">A) 49</div>
+        <div class="opt" onclick="pickAnswer(this, true, 'p1q1')">B) 51</div>
+        <div class="opt" onclick="pickAnswer(this, false, 'p1q1')">C) 53</div>
+        <div class="opt" onclick="pickAnswer(this, false, 'p1q1')">D) 55</div>
+      </div>
+      <div class="action-row">
+        <button class="show-sol" onclick="toggleSolution(this)">📘 Show Solution</button>
+      </div>
+      <div class="solution-box">
+        <strong>Solution:</strong> α+β=7, αβ=−1. Using recurrence α²=7α+1, the expression simplifies to α²+β² = (α+β)²−2αβ = 49+2 = <strong>51</strong> ✅
+      </div>
+    </div>
+    <!-- Q2 -->
+    <div class="pyq-card">
+      <div class="q-meta">
+        <span class="exam-tag">📌 JEE Main 2024</span>
+        <span class="q-points">🪙 5 points</span>
+      </div>
+      <div class="question">Q2. α, β roots of x²+√6 x+3=0. Find (α²³+β²³+α¹⁵+β¹⁵)/(α¹⁴+β¹⁴+α¹⁰+β¹⁰).</div>
+      <div class="options">
+        <div class="opt" onclick="pickAnswer(this, true, 'p1q2')">A) 9</div>
+        <div class="opt" onclick="pickAnswer(this, false, 'p1q2')">B) 81</div>
+        <div class="opt" onclick="pickAnswer(this, false, 'p1q2')">C) 72</div>
+        <div class="opt" onclick="pickAnswer(this, false, 'p1q2')">D) 729</div>
+      </div>
+      <div class="action-row">
+        <button class="show-sol" onclick="toggleSolution(this)">📘 Show Solution</button>
+      </div>
+      <div class="solution-box">
+        <strong>Solution:</strong> α+β=−√6, αβ=3. Using recurrence αⁿ⁺²+βⁿ⁺² = −√6(αⁿ⁺¹+βⁿ⁺¹)−3(αⁿ+βⁿ). Value = <strong>9</strong> ✅
+      </div>
+    </div>
+    <!-- Q3 -->
+    <div class="pyq-card">
+      <div class="q-meta">
+        <span class="exam-tag">📌 JEE Main 2023</span>
+        <span class="q-points">🪙 5 points</span>
+      </div>
+      <div class="question">Q3. Sum of all roots of |x²−8x+15|−2x+7=0 is:</div>
+      <div class="options">
+        <div class="opt" onclick="pickAnswer(this, false, 'p1q3')">A) 9−√3</div>
+        <div class="opt" onclick="pickAnswer(this, true, 'p1q3')">B) 9+√3</div>
+        <div class="opt" onclick="pickAnswer(this, false, 'p1q3')">C) 11−√3</div>
+        <div class="opt" onclick="pickAnswer(this, false, 'p1q3')">D) 11+√3</div>
+      </div>
+      <div class="action-row">
+        <button class="show-sol" onclick="toggleSolution(this)">📘 Show Solution</button>
+      </div>
+      <div class="solution-box">
+        <strong>Solution:</strong> Case analysis on (x−3)(x−5). Valid roots: 5+√3 and 4. Sum = <strong>9+√3</strong> ✅
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 8: COMMON ROOT -->
+<div class="section-card" id="sec-8">
+  <div class="section-header">
+    <div class="left">
+      <div class="icon-circle">🤝</div>
+      <div>
+        <div class="section-num">SECTION 8</div>
+        <h2>Common Root</h2>
+      </div>
+    </div>
+    <span class="xp-reward">+10 XP</span>
+    <div class="checkbox-wrap">
+      <input type="checkbox" id="chk8" onchange="checkSection(8, this.checked)">
+      <label for="chk8">✓</label>
+    </div>
+  </div>
+  <div class="section-body">
+    <p>Two quadratics have a <strong>common root</strong> if one x satisfies BOTH equations.</p>
+    <div class="formula-glow">α²/(b₁c₂−b₂c₁) = α/(c₁a₂−c₂a₁) = 1/(a₁b₂−a₂b₁)</div>
+    <div class="highlight-glow">⚡ <strong>Shortcut:</strong> If both have a=1, just subtract the equations!</div>
+  </div>
+</div>
+
+<!-- PYQ SET 2 -->
+<div class="section-card" id="pyq-set-2" style="border-left: 4px solid #f7971e;">
+  <div class="section-header">
+    <div class="left">
+      <div class="icon-circle">📝</div>
+      <div>
+        <div class="section-num">PRACTICE SET 2</div>
+        <h2>PYQs: Common Root &amp; Sign</h2>
+      </div>
+    </div>
+    <span class="xp-reward">+25 XP</span>
+    <div class="checkbox-wrap">
+      <input type="checkbox" id="chk-p2" onchange="checkSection('p2', this.checked)">
+      <label for="chk-p2">✓</label>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="pyq-card">
+      <div class="q-meta">
+        <span class="exam-tag">📌 JEE Main 2022</span>
+        <span class="q-points">🪙 5 points</span>
+      </div>
+      <div class="question">Q4. x²+ax+b=0 and x²+bx+a=0 (a≠b) have a common root. Find a+b.</div>
+      <div class="options">
+        <div class="opt" onclick="pickAnswer(this, false, 'p2q1')">A) 1</div>
+        <div class="opt" onclick="pickAnswer(this, true, 'p2q1')">B) −1</div>
+        <div class="opt" onclick="pickAnswer(this, false, 'p2q1')">C) 2</div>
+        <div class="opt" onclick="pickAnswer(this, false, 'p2q1')">D) 0</div>
+      </div>
+      <div class="action-row">
+        <button class="show-sol" onclick="toggleSolution(this)">📘 Show Solution</button>
+      </div>
+      <div class="solution-box">
+        <strong>Solution:</strong> Subtract: (a−b)(α−1)=0 → α=1. Put in eq: 1+a+b=0 → a+b=<strong>−1</strong> ✅
+      </div>
+    </div>
+    <div class="pyq-card">
+      <div class="q-meta">
+        <span class="exam-tag">📌 JEE Main 2024</span>
+        <span class="q-points">🪙 5 points</span>
+      </div>
+      <div class="question">Q5. (1−a)x²+2(a−3)x+9=0 has both roots positive. Find a.</div>
+      <div class="options">
+        <div class="opt" onclick="pickAnswer(this, true, 'p2q2')">A) (−∞, −3]</div>
+        <div class="opt" onclick="pickAnswer(this, false, 'p2q2')">B) [2, ∞)</div>
+        <div class="opt" onclick="pickAnswer(this, false, 'p2q2')">C) (−∞, −1]</div>
+        <div class="opt" onclick="pickAnswer(this, false, 'p2q2')">D) [3, ∞)</div>
+      </div>
+      <div class="action-row">
+        <button class="show-sol" onclick="toggleSolution(this)">📘 Show Solution</button>
+      </div>
+      <div class="solution-box">
+        <strong>Solution:</strong> Conditions: D≥0 → a≤−3 or a≥0; Sum>0 → a&lt;1 or a>3; Product>0 → a&lt;1. Intersection: <strong>a≤−3</strong> ✅
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 9: TRANSFORMATION -->
+<div class="section-card" id="sec-9">
+  <div class="section-header">
+    <div class="left">
+      <div class="icon-circle">🔄</div>
+      <div>
+        <div class="section-num">SECTION 9</div>
+        <h2>Transformation of Roots</h2>
+      </div>
+    </div>
+    <span class="xp-reward">+10 XP</span>
+    <div class="checkbox-wrap">
+      <input type="checkbox" id="chk9" onchange="checkSection(9, this.checked)">
+      <label for="chk9">✓</label>
+    </div>
+  </div>
+  <div class="section-body">
+    <ul>
+      <li><strong>Roots → α+k, β+k</strong> → Replace x by <strong>(x−k)</strong></li>
+      <li><strong>Roots → 1/α, 1/β</strong> → Replace x by <strong>1/x</strong></li>
+      <li><strong>Roots → kα, kβ</strong> → Replace x by <strong>x/k</strong></li>
+    </ul>
+    <div class="highlight-glow">🧠 <strong>Pattern:</strong> Do the INVERSE operation on x!</div>
+  </div>
+</div>
+
+<!-- SECTION 10: MAX MIN -->
+<div class="section-card" id="sec-10">
+  <div class="section-header">
+    <div class="left">
+      <div class="icon-circle">📈</div>
+      <div>
+        <div class="section-num">SECTION 10</div>
+        <h2>Maximum &amp; Minimum Values</h2>
+      </div>
+    </div>
+    <span class="xp-reward">+10 XP</span>
+    <div class="checkbox-wrap">
+      <input type="checkbox" id="chk10" onchange="checkSection(10, this.checked)">
+      <label for="chk10">✓</label>
+    </div>
+  </div>
+  <div class="section-body">
+    <p>For <strong>f(x) = ax² + bx + c</strong>:</p>
+    <div class="formula-glow">Vertex: x = −b/(2a) &nbsp;&nbsp; Value: (4ac−b²)/4a = −D/4a</div>
+    <ul>
+      <li><strong>a > 0</strong> → Opens upward → <strong>Minimum</strong> at vertex</li>
+      <li><strong>a < 0</strong> → Opens downward → <strong>Maximum</strong> at vertex</li>
+    </ul>
+  </div>
+</div>
+
+<!-- PYQ SET 3 -->
+<div class="section-card" id="pyq-set-3" style="border-left: 4px solid #f7971e;">
+  <div class="section-header">
+    <div class="left">
+      <div class="icon-circle">📝</div>
+      <div>
+        <div class="section-num">PRACTICE SET 3</div>
+        <h2>PYQs: Max-Min &amp; Graph</h2>
+      </div>
+    </div>
+    <span class="xp-reward">+20 XP</span>
+    <div class="checkbox-wrap">
+      <input type="checkbox" id="chk-p3" onchange="checkSection('p3', this.checked)">
+      <label for="chk-p3">✓</label>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="pyq-card">
+      <div class="q-meta">
+        <span class="exam-tag">📌 JEE Main 2023</span>
+        <span class="q-points">🪙 5 points</span>
+      </div>
+      <div class="question">Q6. Minimum value of f(x)=2x²+4x+2 is:</div>
+      <div class="options">
+        <div class="opt" onclick="pickAnswer(this, true, 'p3q1')">A) 0</div>
+        <div class="opt" onclick="pickAnswer(this, false, 'p3q1')">B) 2</div>
+        <div class="opt" onclick="pickAnswer(this, false, 'p3q1')">C) 1</div>
+        <div class="opt" onclick="pickAnswer(this, false, 'p3q1')">D) −2</div>
+      </div>
+      <div class="action-row">
+        <button class="show-sol" onclick="toggleSolution(this)">📘 Show Solution</button>
+      </div>
+      <div class="solution-box">
+        <strong>Solution:</strong> f(x)=2(x+1)² ≥ 0 → min = <strong>0</strong> at x=−1 ✅
+      </div>
+    </div>
+    <div class="pyq-card">
+      <div class="q-meta">
+        <span class="exam-tag">📌 JEE Main 2022</span>
+        <span class="q-points">🪙 5 points</span>
+      </div>
+      <div class="question">Q7. 2x²−5x+k=0 has roots α, β. α²+β²=13/4. Find k.</div>
+      <div class="options">
+        <div class="opt" onclick="pickAnswer(this, false, 'p3q2')">A) 2</div>
+        <div class="opt" onclick="pickAnswer(this, true, 'p3q2')">B) 3</div>
+        <div class="opt" onclick="pickAnswer(this, false, 'p3q2')">C) 1</div>
+        <div class="opt" onclick="pickAnswer(this, false, 'p3q2')">D) 4</div>
+      </div>
+      <div class="action-row">
+        <button class="show-sol" onclick="toggleSolution(this)">📘 Show Solution</button>
+      </div>
+      <div class="solution-box">
+        <strong>Solution:</strong> α+β=5/2, αβ=k/2. α²+β²=(25/4)−k = 13/4 → k=<strong>3</strong> ✅
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTIONS 11-13 -->
+<div class="section-card" id="sec-11">
+  <div class="section-header">
+    <div class="left">
+      <div class="icon-circle">➕</div>
+      <div>
+        <div class="section-num">SECTIONS 11–13</div>
+        <h2>Sign, Graph &amp; Position of Roots</h2>
+      </div>
+    </div>
+    <span class="xp-reward">+15 XP</span>
+    <div class="checkbox-wrap">
+      <input type="checkbox" id="chk11" onchange="checkSection(11, this.checked)">
+      <label for="chk11">✓</label>
+    </div>
+  </div>
+  <div class="section-body">
+    <p><strong>Sign of f(x) = ax²+bx+c:</strong></p>
+    <ul>
+      <li><strong>Δ &lt; 0</strong> → f(x) same sign as 'a' for ALL x</li>
+      <li><strong>Δ > 0</strong> → Between roots: opposite to 'a'; outside: same as 'a'</li>
+    </ul>
+    <p><strong>Graph:</strong> a>0 → ∪ (opens up) &nbsp;|&nbsp; a&lt;0 → ∩ (opens down)</p>
+    <p><strong>Position of Roots:</strong> <em>k lies between the roots</em> → <strong>a·f(k) &lt; 0</strong> ⭐</p>
+    <div class="formula-glow">⭐ a·f(k) &lt; 0 &nbsp;⟹&nbsp; k lies BETWEEN the roots</div>
+  </div>
+</div>
+
+<!-- PYQ SET 4 -->
+<div class="section-card" id="pyq-set-4" style="border-left: 4px solid #f7971e;">
+  <div class="section-header">
+    <div class="left">
+      <div class="icon-circle">📝</div>
+      <div>
+        <div class="section-num">PRACTICE SET 4</div>
+        <h2>PYQs: Position &amp; Conditions</h2>
+      </div>
+    </div>
+    <span class="xp-reward">+20 XP</span>
+    <div class="checkbox-wrap">
+      <input type="checkbox" id="chk-p4" onchange="checkSection('p4', this.checked)">
+      <label for="chk-p4">✓</label>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="pyq-card">
+      <div class="q-meta">
+        <span class="exam-tag">📌 JEE Main 2023</span>
+        <span class="q-points">🪙 5 points</span>
+      </div>
+      <div class="question">Q8. One root of x²+px−q²=0 is &lt;2, other &gt;2. Condition?</div>
+      <div class="options">
+        <div class="opt" onclick="pickAnswer(this, true, 'p4q1')">A) q² > 2p+4</div>
+        <div class="opt" onclick="pickAnswer(this, false, 'p4q1')">B) q² < 2p+4</div>
+        <div class="opt" onclick="pickAnswer(this, false, 'p4q1')">C) p² > 4q²</div>
+        <div class="opt" onclick="pickAnswer(this, false, 'p4q1')">D) p² < 4q²</div>
+      </div>
+      <div class="action-row">
+        <button class="show-sol" onclick="toggleSolution(this)">📘 Show Solution</button>
+      </div>
+      <div class="solution-box">
+        <strong>Solution:</strong> a·f(2)&lt;0 → 1·(4+2p−q²)&lt;0 → q² > 2p+4. <strong>Answer: A</strong> ✅
+      </div>
+    </div>
+    <div class="pyq-card">
+      <div class="q-meta">
+        <span class="exam-tag">📌 JEE Main 2024</span>
+        <span class="q-points">🪙 5 points</span>
+      </div>
+      <div class="question">Q9. Product of roots of x²−3kx+2e^{2ln k}−1=0 is 7. Find k (real roots).</div>
+      <div class="options">
+        <div class="opt" onclick="pickAnswer(this, false, 'p4q2')">A) 1</div>
+        <div class="opt" onclick="pickAnswer(this, true, 'p4q2')">B) 2</div>
+        <div class="opt" onclick="pickAnswer(this, false, 'p4q2')">C) −2</div>
+        <div class="opt" onclick="pickAnswer(this, false, 'p4q2')">D) 7</div>
+      </div>
+      <div class="action-row">
+        <button class="show-sol" onclick="toggleSolution(this)">📘 Show Solution</button>
+      </div>
+      <div class="solution-box">
+        <strong>Solution:</strong> e^{2ln k}=k². Eq: x²−3kx+2k²−1=0. Product=2k²−1=7 → k²=4 → k=±2. For real roots &amp; ln k defined: k=<strong>2</strong> ✅
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTIONS 14-15 -->
+<div class="section-card" id="sec-14">
+  <div class="section-header">
+    <div class="left">
+      <div class="icon-circle">💡</div>
+      <div>
+        <div class="section-num">SECTIONS 14–15</div>
+        <h2>Special Results &amp; Hidden Quadratics</h2>
+      </div>
+    </div>
+    <span class="xp-reward">+10 XP</span>
+    <div class="checkbox-wrap">
+      <input type="checkbox" id="chk14" onchange="checkSection(14, this.checked)">
+      <label for="chk14">✓</label>
+    </div>
+  </div>
+  <div class="section-body">
+    <ul>
+      <li><strong>a = c</strong> → Roots are <strong>reciprocals</strong></li>
+      <li><strong>a + b + c = 0</strong> → One root = <strong>1</strong></li>
+      <li><strong>a − b + c = 0</strong> → One root = <strong>−1</strong></li>
+    </ul>
+    <p><strong>Hidden Quadratics:</strong> Substitute t = f(x) to simplify!</p>
+    <ul>
+      <li>e^{2x} − 5e^{x} + 6 = 0 → t = e^{x}, t² − 5t + 6 = 0</li>
+      <li>|x|² − 5|x| + 6 = 0 → t = |x|</li>
+    </ul>
+  </div>
+</div>
+
+<!-- PYQ SET 5 -->
+<div class="section-card" id="pyq-set-5" style="border-left: 4px solid #f7971e;">
+  <div class="section-header">
+    <div class="left">
+      <div class="icon-circle">📝</div>
+      <div>
+        <div class="section-num">PRACTICE SET 5</div>
+        <h2>PYQs: Hidden Quadratics</h2>
+      </div>
+    </div>
+    <span class="xp-reward">+20 XP</span>
+    <div class="checkbox-wrap">
+      <input type="checkbox" id="chk-p5" onchange="checkSection('p5', this.checked)">
+      <label for="chk-p5">✓</label>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="pyq-card">
+      <div class="q-meta">
+        <span class="exam-tag">📌 JEE Main 2023</span>
+        <span class="q-points">🪙 5 points</span>
+      </div>
+      <div class="question">Q10. Number of real solutions of x²−5|x|+6=0 is:</div>
+      <div class="options">
+        <div class="opt" onclick="pickAnswer(this, true, 'p5q1')">A) 4</div>
+        <div class="opt" onclick="pickAnswer(this, false, 'p5q1')">B) 2</div>
+        <div class="opt" onclick="pickAnswer(this, false, 'p5q1')">C) 3</div>
+        <div class="opt" onclick="pickAnswer(this, false, 'p5q1')">D) 1</div>
+      </div>
+      <div class="action-row">
+        <button class="show-sol" onclick="toggleSolution(this)">📘 Show Solution</button>
+      </div>
+      <div class="solution-box">
+        <strong>Solution:</strong> t=|x|≥0 → t²−5t+6=0 → t=2,3 → |x|=2 → x=±2; |x|=3 → x=±3 → <strong>4 solutions</strong> ✅
+      </div>
+    </div>
+    <div class="pyq-card">
+      <div class="q-meta">
+        <span class="exam-tag">📌 JEE Main 2024</span>
+        <span class="q-points">🪙 5 points</span>
+      </div>
+      <div class="question">Q11. Number of points where f(x)=e^{8x}−e^{6x}−3e^{4x}−e^{2x}+1 cuts x-axis:</div>
+      <div class="options">
+        <div class="opt" onclick="pickAnswer(this, false, 'p5q2')">A) 0</div>
+        <div class="opt" onclick="pickAnswer(this, true, 'p5q2')">B) 1</div>
+        <div class="opt" onclick="pickAnswer(this, false, 'p5q2')">C) 2</div>
+        <div class="opt" onclick="pickAnswer(this, false, 'p5q2')">D) 3</div>
+      </div>
+      <div class="action-row">
+        <button class="show-sol" onclick="toggleSolution(this)">📘 Show Solution</button>
+      </div>
+      <div class="solution-box">
+        <strong>Solution:</strong> t=e^{2x}>0 → t⁴−t³−3t²−t+1 = (t²+t+1)(t−1)²=0 → t=1 → e^{2x}=1 → x=0 → <strong>1 point</strong> ✅
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FINAL REVISION CARD ===== -->
+<div class="section-card" id="sec-final" style="background: linear-gradient(145deg, #1a1a30, #0f0c29); border: 2px solid rgba(247,151,30,0.2);">
+  <div class="section-header">
+    <div class="left">
+      <div class="icon-circle">⚡</div>
+      <div>
+        <div class="section-num">FINAL REVISION</div>
+        <h2>The Only 4 Formulas You Need ⭐</h2>
+      </div>
+    </div>
+    <span class="xp-reward">+20 XP</span>
+    <div class="checkbox-wrap">
+      <input type="checkbox" id="chk-final" onchange="checkSection('final', this.checked)">
+      <label for="chk-final">✓</label>
+    </div>
+  </div>
+  <div class="section-body">
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+      <div class="formula-glow" style="font-size:15px;">⭐ Sum = −b/a</div>
+      <div class="formula-glow" style="font-size:15px;">⭐ Product = c/a</div>
+      <div class="formula-glow" style="font-size:15px;">⭐ Δ = b²−4ac</div>
+      <div class="formula-glow" style="font-size:15px;">⭐ Vertex = −b/(2a)</div>
+    </div>
+
+    <div style="overflow-x:auto; margin: 16px 0;">
+      <table style="width:100%; border-collapse: collapse; font-size:13px;">
+        <tr style="background: rgba(247,151,30,0.15);">
+          <th style="padding:10px; border:1px solid rgba(255,255,255,0.1); text-align:left;">Condition</th>
+          <th style="padding:10px; border:1px solid rgba(255,255,255,0.1); text-align:left;">Tells you</th>
+        </tr>
+        <tr><td style="padding:8px; border:1px solid rgba(255,255,255,0.05);">Δ > 0</td><td style="padding:8px; border:1px solid rgba(255,255,255,0.05);">2 distinct real roots</td></tr>
+        <tr style="background: rgba(255,255,255,0.02);"><td style="padding:8px; border:1px solid rgba(255,255,255,0.05);">Δ = 0</td><td style="padding:8px; border:1px solid rgba(255,255,255,0.05);">Equal real roots</td></tr>
+        <tr><td style="padding:8px; border:1px solid rgba(255,255,255,0.05);">Δ < 0</td><td style="padding:8px; border:1px solid rgba(255,255,255,0.05);">Complex roots</td></tr>
+        <tr style="background: rgba(255,255,255,0.02);"><td style="padding:8px; border:1px solid rgba(255,255,255,0.05);">c/a > 0</td><td style="padding:8px; border:1px solid rgba(255,255,255,0.05);">Roots have same sign</td></tr>
+        <tr><td style="padding:8px; border:1px solid rgba(255,255,255,0.05);">c/a < 0</td><td style="padding:8px; border:1px solid rgba(255,255,255,0.05);">Roots have opposite sign</td></tr>
+        <tr style="background: rgba(255,255,255,0.02);"><td style="padding:8px; border:1px solid rgba(255,255,255,0.05); color: #ffd200;">a·f(k) < 0</td><td style="padding:8px; border:1px solid rgba(255,255,255,0.05); color: #ffd200;">k lies between roots ⭐</td></tr>
+        <tr><td style="padding:8px; border:1px solid rgba(255,255,255,0.05);">a+b+c=0</td><td style="padding:8px; border:1px solid rgba(255,255,255,0.05);">One root = 1</td></tr>
+        <tr style="background: rgba(255,255,255,0.02);"><td style="padding:8px; border:1px solid rgba(255,255,255,0.05);">a−b+c=0</td><td style="padding:8px; border:1px solid rgba(255,255,255,0.05);">One root = −1</td></tr>
+        <tr><td style="padding:8px; border:1px solid rgba(255,255,255,0.05);">a=c</td><td style="padding:8px; border:1px solid rgba(255,255,255,0.05);">Roots are reciprocals</td></tr>
+      </table>
+    </div>
+
+    <div class="warning-glow">⚠️ <strong>Exam Day:</strong> Check if a=0 (it's not quadratic!), if equation is in standard form, and don't miss hidden quadratics!</div>
+  </div>
+</div>
+
+<!-- ===== BONUS: MIXED PRACTICE ===== -->
+<div class="section-card" id="sec-bonus" style="border-left: 4px solid #4caf50;">
+  <div class="section-header">
+    <div class="left">
+      <div class="icon-circle">🎯</div>
+      <div>
+        <div class="section-num">BONUS</div>
+        <h2>Mixed Practice Challenge 🏆</h2>
+      </div>
+    </div>
+    <span class="xp-reward">+30 XP</span>
+    <div class="checkbox-wrap">
+      <input type="checkbox" id="chk-bonus" onchange="checkSection('bonus', this.checked)">
+      <label for="chk-bonus">✓</label>
+    </div>
+  </div>
+  <div class="section-body">
+    <div class="pyq-card">
+      <div class="q-meta"><span class="exam-tag">🎯 SELF TEST</span><span class="q-points">🪙 10 points</span></div>
+      <div class="question">Q12. 3x²+2x+k=0 and 2x²−5x+3=0 have a common root. Find k.</div>
+      <div class="action-row">
+        <button class="show-sol" onclick="toggleSolution(this)">📘 Show Solution</button>
+      </div>
+      <div class="solution-box">
+        <strong>Solution:</strong> From 2nd eq: α=1 or 3/2. Put in 1st: α=1 → k=−5; α=3/2 → k=−39/4. <strong>k = −5 or −39/4</strong> ✅
+      </div>
+    </div>
+    <div class="pyq-card">
+      <div class="q-meta"><span class="exam-tag">🎯 SELF TEST</span><span class="q-points">🪙 10 points</span></div>
+      <div class="question">Q13. For what m does x²−2(m+1)x+m²+5=0 have both roots real &amp; positive?</div>
+      <div class="action-row">
+        <button class="show-sol" onclick="toggleSolution(this)">📘 Show Solution</button>
+      </div>
+      <div class="solution-box">
+        <strong>Solution:</strong> D≥0 → m≥2. Sum>0 → m>−1. Product>0 → always. <strong>m ≥ 2</strong> ✅
+      </div>
+    </div>
+    <div class="pyq-card">
+      <div class="q-meta"><span class="exam-tag">🎯 SELF TEST</span><span class="q-points">🪙 10 points</span></div>
+      <div class="question">Q14. Number of real roots of |x|²−3|x|+2=0 is:</div>
+      <div class="action-row">
+        <button class="show-sol" onclick="toggleSolution(this)">📘 Show Solution</button>
+      </div>
+      <div class="solution-box">
+        <strong>Solution:</strong> t=|x| → t²−3t+2=0 → t=1,2 → x=±1, ±2 → <strong>4 real roots</strong> ✅
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FINAL COMPLETION CARD ===== -->
+<div class="final-card" id="finalComplete" style="display:none;">
+  <h2>🎉 You Did It! Congratulations! 🎉</h2>
+  <p>You've completed the entire Quadratic Equations study material!</p>
+  <div class="badge-grid" id="badgeGrid">
+    <div class="badge-item unlocked"><div class="b-icon">📖</div><div class="b-name">Scholar</div></div>
+    <div class="badge-item unlocked"><div class="b-icon">🔗</div><div class="b-name">Vieta Master</div></div>
+    <div class="badge-item unlocked"><div class="b-icon">🔢</div><div class="b-name">Δ Expert</div></div>
+    <div class="badge-item unlocked"><div class="b-icon">📝</div><div class="b-name">PYQ Pro</div></div>
+    <div class="badge-item unlocked"><div class="b-icon">🏆</div><div class="b-name">JEE Ready</div></div>
+  </div>
+  <p style="margin-top:14px; color:#ffd200; font-size:18px; font-weight:700;">Your Total XP: <span id="finalXp">0</span> 🏆</p>
+  <p style="color: rgba(255,255,255,0.5); font-size: 13px;">"Success is the sum of small efforts, repeated day in and day out." 📐</p>
+</div>
+
+<div class="footer">
+  Made for JEE Main 2026 · Quadratic Equations · Dopamine Mode 🔥<br>
+  <span style="font-size:11px;">📍 Thanjavur, Tamil Nadu • 🇮🇳</span>
+</div>
+
+<div class="secret-msg">🔥 keep going</div>
+
+</div><!-- container -->
+
+<script>
+// ===== STATE =====
+let state = {
+  xp: 0,
+  level: 1,
+  sectionsDone: new Set(),    // tracks which checkboxes are CHECKED (visual state)
+  xpClaimed: new Set(),       // tracks which sections have ALREADY been rewarded XP (anti-cheat!)
+  totalSections: 17,
+  streak: 7,
+  xpPerLevel: 100,
+  questionsAnswered: 0,
+  correctAnswers: 0,
+};
+
+const SECTION_XP = {
+  '1': 10, '2': 15, '3': 15, '4': 10, '5': 15,
+  '8': 10, '9': 10, '10': 10, '11': 15, '14': 10,
+  'p1': 30, 'p2': 25, 'p3': 20, 'p4': 20, 'p5': 20,
+  'final': 20, 'bonus': 30
+};
+
+const TOTAL_XP = Object.values(SECTION_XP).reduce((a,b)=>a+b, 0);
+document.getElementById('totalXpDisplay').textContent = TOTAL_XP;
+
+// ===== PARTICLES =====
+(function initParticles() {
+  const container = document.getElementById('bgParticles');
+  for (let i = 0; i < 35; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.width = (2 + Math.random() * 4) + 'px';
+    p.style.height = p.style.width;
+    p.style.animationDuration = (10 + Math.random() * 20) + 's';
+    p.style.animationDelay = (Math.random() * 15) + 's';
+    const colors = ['rgba(247,151,30,0.3)', 'rgba(255,210,0,0.2)', 'rgba(255,107,53,0.25)', 'rgba(255,255,255,0.08)'];
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    container.appendChild(p);
+  }
+})();
+
+// ===== PROGRESS DOTS =====
+(function initDots() {
+  const container = document.getElementById('progressDots');
+  const labels = ['1','2','3','4','5','P1','8','P2','9','10','P3','11','P4','14','P5','Fin','Bon'];
+  labels.forEach((l, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot';
+    d.id = 'dot-' + i;
+    d.title = l;
+    container.appendChild(d);
+  });
+})();
+
+// ===== CORE FUNCTIONS =====
+function addXP(amount) {
+  state.xp += amount;
+  const newLevel = Math.floor(state.xp / state.xpPerLevel) + 1;
+  if (newLevel > state.level) {
+    state.level = newLevel;
+    showNotification('⬆️', `Level Up! You're now Lv.${state.level}!`, '+Bonus XP!');
+    addXP(10); // bonus for leveling up
+    dopamineFlash();
+  }
+  updateUI();
+}
+
+function updateUI() {
+  document.getElementById('levelDisplay').textContent = `Lv.${state.level}`;
+  document.getElementById('sectionCount').textContent = state.sectionsDone.size;
+  document.getElementById('xpLabel').textContent = state.xp + ' XP';
+  const pct = Math.min(100, (state.xp % state.xpPerLevel) / state.xpPerLevel * 100);
+  document.getElementById('xpFill').style.width = pct + '%';
+  document.getElementById('streakCount').textContent = state.streak;
+
+  // Progress dots
+  const sectionIds = ['1','2','3','4','5','p1','8','p2','9','10','p3','11','p4','14','p5','final','bonus'];
+  const currentIdx = sectionIds.findIndex(id => !state.sectionsDone.has(id));
+  sectionIds.forEach((id, i) => {
+    const dot = document.getElementById('dot-' + i);
+    if (!dot) return;
+    if (state.sectionsDone.has(id)) {
+      dot.className = 'dot done';
+    } else if (i === currentIdx) {
+      dot.className = 'dot current';
+    } else {
+      dot.className = 'dot';
+    }
+  });
+
+  // Check final completion (based on XP claimed = truly completed at least once)
+  if (state.xpClaimed.size >= state.totalSections) {
+    document.getElementById('finalComplete').style.display = 'block';
+    document.getElementById('finalXp').textContent = state.xp;
+    showAchievement('🏆', 'JEE Ready!', 'All sections completed! You\'re exam-ready!');
+    confettiBurst();
+  }
+}
+
+function checkSection(id, checked) {
+  if (checked) {
+    // Add to "done" set for visual progress tracking
+    state.sectionsDone.add(id);
+    
+    // Award XP ONLY ONCE per section — even if user unchecks and rechecks!
+    if (!state.xpClaimed.has(id)) {
+      state.xpClaimed.add(id);
+      const xp = SECTION_XP[id] || 10;
+      addXP(xp);
+      dopamineFlash();
+      showNotification('✅', `Section Complete!`, `+${xp} XP`);
+      
+      // Random streak bonus
+      if (Math.random() > 0.6) {
+        state.streak++;
+        showNotification('🔥', 'Streak Bonus!', `${state.streak} day streak!`);
+      }
+      
+      if (state.xpClaimed.size === 5) showAchievement('⭐', 'Getting Started!', 'Completed 5 sections!');
+      if (state.xpClaimed.size === 10) showAchievement('🚀', 'Half Way There!', '10 sections done! Keep going!');
+      if (state.xpClaimed.size === 15) showAchievement('🔥', 'On Fire!', '15 sections completed! Almost there!');
+    }
+  } else {
+    // Remove from visual done set (uncheck), but KEEP xpClaimed so no double-XP
+    state.sectionsDone.delete(id);
+  }
+  updateUI();
+}
+
+function dopamineFlash() {
+  const el = document.getElementById('dopamineFlash');
+  el.classList.remove('active');
+  void el.offsetWidth;
+  el.classList.add('active');
+  setTimeout(() => el.classList.remove('active'), 600);
+}
+
+function showNotification(emoji, msg, sub) {
+  const el = document.getElementById('floatNotif');
+  document.getElementById('notifEmoji').textContent = emoji;
+  document.getElementById('notifMsg').textContent = msg;
+  document.getElementById('notifSubMsg').textContent = sub;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 1800);
+}
+
+function showAchievement(icon, title, desc) {
+  const el = document.getElementById('achieveBanner');
+  document.getElementById('achIcon').textContent = icon;
+  document.getElementById('achTitle').textContent = title;
+  document.getElementById('achDesc').textContent = desc;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 3500);
+}
+
+function confettiBurst() {
+  const container = document.getElementById('confettiContainer');
+  const colors = ['#f7971e', '#ffd200', '#ff6b35', '#4caf50', '#2196f3', '#e91e63', '#9c27b0'];
+  const shapes = ['■', '●', '▲', '★'];
+  for (let i = 0; i < 80; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.color = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.fontSize = (8 + Math.random() * 14) + 'px';
+    piece.style.animationDuration = (2 + Math.random() * 3) + 's';
+    piece.style.animationDelay = (Math.random() * 2) + 's';
+    container.appendChild(piece);
+    setTimeout(() => piece.remove(), 5000);
+  }
+}
+
+function scrollToContent() {
+  document.querySelector('.section-card').scrollIntoView({ behavior: 'smooth' });
+}
+
+function toggleSolution(btn) {
+  const box = btn.parentElement.nextElementSibling;
+  if (box && box.classList.contains('solution-box')) {
+    box.classList.toggle('show');
+    btn.textContent = box.classList.contains('show') ? '📕 Hide Solution' : '📘 Show Solution';
+  }
+}
+
+function pickAnswer(el, correct, qid) {
+  const parent = el.closest('.pyq-card');
+  const opts = parent.querySelectorAll('.opt');
+  opts.forEach(o => {
+    o.style.pointerEvents = 'none';
+  });
+  
+  if (correct) {
+    el.classList.add('correct');
+    state.correctAnswers++;
+    addXP(5);
+    dopamineFlash();
+    showNotification('🎯', 'Correct!', '+5 XP 🪙');
+    
+    // Check if all questions in the card are done
+    const allCorrect = parent.querySelectorAll('.opt.correct').length;
+    if (allCorrect >= 1) {
+      // Mini celebration
+      if (Math.random() > 0.7) confettiBurst();
+    }
+  } else {
+    el.classList.add('wrong');
+    // Highlight the correct answer
+    opts.forEach(o => {
+      if (o.onclick && o.onclick.toString().includes('true')) {
+        // Can't easily detect, but the user can see solution
+      }
+    });
+    showNotification('💪', 'Not quite!', 'Check the solution & try again!');
+  }
+  
+  // Re-enable after 1.5s
+  setTimeout(() => {
+    opts.forEach(o => {
+      o.style.pointerEvents = 'auto';
+    });
+  }, 1500);
+}
+
+// ===== INIT =====
+updateUI();
+
+// ===== KEYBOARD SHORTCUT: Press 'C' for confetti =====
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'c' || e.key === 'C') {
+    confettiBurst();
+    showNotification('🎊', 'Secret Confetti!', 'You found an easter egg!');
+    addXP(5);
+  }
+});
+
+// ===== AUTO-SAVE TO LOCALSTORAGE =====
+// (simplified - we don't persist between sessions in this version)
+console.log('🧠 Quadratic Equations — Dopamine Mode loaded!');
+console.log(`📊 Total XP available: ${TOTAL_XP}`);
+console.log('🔥 Press "C" for secret confetti!');
+</script>
+
+</body>
+</html>
